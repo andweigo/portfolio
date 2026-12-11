@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Andrei Obligar — Full-Stack, Mobile &amp; Game Developer</title>
+  <meta name="description" content="Portfolio of Andrei Gabriel M. Obligar — BSIT full-stack, mobile, AI, and indie game developer in the Philippines." />
+  <meta name="theme-color" content="#08080A" id="metaThemeColor" />
+
+  <link rel="canonical" href="https://andweigo.github.io/portfolio/" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="weigodev" />
+  <meta property="og:title" content="Andrei Obligar — Full-Stack, Mobile &amp; Game Developer" />
+  <meta property="og:description" content="Full-stack web platforms, cross-platform mobile apps, AI systems, and stylized interactive games." />
+  <meta property="og:url" content="https://andweigo.github.io/portfolio/" />
+  <meta property="og:image" content="https://andweigo.github.io/portfolio/og-image.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Andrei Obligar — Full-Stack, Mobile &amp; Game Developer" />
+  <meta name="twitter:description" content="Full-stack web platforms, cross-platform mobile apps, AI systems, and stylized interactive games." />
+  <meta name="twitter:image" content="https://andweigo.github.io/portfolio/og-image.png" />
+
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+
+  <!-- Synchronous theme check before first paint to prevent dark-to-light FOUC -->
+  <script>
+    (function () {
+      try {
+        if (localStorage.getItem('weigo_theme') === 'light') {
+          document.documentElement.classList.remove('dark');
+          var m = document.getElementById('metaThemeColor');
+          if (m) m.setAttribute('content', '#F5F5F2');
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="preconnect" href="https://api.fontshare.com" crossorigin />
+  <link href="https://api.fontshare.com/v2/css?f[]=satoshi@1,2&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Andrei Gabriel M. Obligar",
+      "alternateName": "weigodev",
+      "url": "https://andweigo.github.io/portfolio/",
+      "jobTitle": "Full-Stack, Mobile & Game Developer",
+      "email": "mailto:obligarandrei60@gmail.com",
+      "address": {
+        "@type": "PostalAddress",
+        "addressRegion": "Oriental Mindoro",
+        "addressCountry": "PH"
+      },
+      "alumniOf": {
+        "@type": "CollegeOrUniversity",
+        "name": "Pinamalayan Maritime Foundation and Technological College Inc."
+      },
+      "sameAs": [
+        "https://github.com/andweigo",
+        "https://github.com/andweigo/portfolio"
+      ]
+    }
+  </script>
+
+  <script type="module" crossorigin src="./assets/index-k495zc-w.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-C0-n3v0P.css">
+</head>
+<body class="bg-paper text-zinc-900 dark:bg-obsidian dark:text-zinc-100 antialiased selection:bg-limeaccent selection:text-obsidian">
+  <!-- Keyboard Skip Link (invisible unless tabbed) -->
+  <a href="#top" class="sr-only focus:not-sr-only focus:fixed focus:top-4 focus:left-4 focus:z-[80] focus:px-4 focus:py-2 focus:rounded-full focus:bg-limeaccent focus:text-obsidian focus:font-mono focus:text-xs focus:font-medium">
+    Skip to content
+  </a>
+
+  <!-- 1px Scroll Progress Hairline -->
+  <div id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Minimalist Trailing Cursor Ring (desktop fine-pointer only) -->
+  <div id="cursorRing" aria-hidden="true"><span id="cursorRingLabel"></span></div>
+
+  <!-- Signature Intro Curtain (click to skip) -->
+  <div id="introCurtain" title="Click to skip" aria-hidden="true">
+    <div class="flex flex-col items-center gap-4 select-none">
+      <span class="font-display text-3xl sm:text-5xl font-medium tracking-[-0.03em]">weigodev</span>
+      <div class="w-36 h-[1px] bg-zinc-800 overflow-hidden">
+        <div id="introBar" class="h-full w-0 bg-zinc-200"></div>
+      </div>
+      <span id="introCounter" class="font-mono text-xs tracking-[0.28em] text-zinc-500">000</span>
+    </div>
+  </div>
+
+  <!-- Cursor-Following Floating Project Preview (desktop hover) -->
+  <div id="hoverPreview" class="hidden md:block" aria-hidden="true">
+    <div id="hoverPreviewInner">
+      <canvas id="hoverCanvas" class="w-full h-full block"></canvas>
+    </div>
+  </div>
+
+  <div class="grain-overlay" id="grainOverlay" aria-hidden="true"></div>
+
+  <!-- React Bits: Topography + Subtle Particle Canvas -->
+  <canvas id="bgCanvas" class="fixed inset-0 w-full h-full pointer-events-none z-0" aria-hidden="true"></canvas>
+
+  <!-- Minimalist Top Navigation -->
+  <header class="fixed top-0 inset-x-0 z-30" id="mainHeader">
+    <div class="max-w-6xl mx-auto px-6 sm:px-8 h-16 flex items-center justify-between">
+      <a href="#top" class="font-display font-medium tracking-tight text-lg hover:opacity-80 transition-opacity focus:outline-none focus-visible:ring-1 focus-visible:ring-current rounded-sm">
+        weigodev
+      </a>
+
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button id="themeToggle" type="button" aria-label="Toggle theme" class="p-2 text-zinc-400 hover:text-current transition-colors">
+          <!-- Lucide: sun -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 hidden dark:block">
+            <circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>
+          </svg>
+          <!-- Lucide: moon -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 block dark:hidden">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+        </button>
+
+        <button id="menuOpenBtn" type="button" aria-haspopup="dialog" aria-expanded="false" aria-controls="overlayMenu" class="text-xs font-mono uppercase tracking-widest text-zinc-300 hover:text-current transition-colors pl-1">
+          <span class="kinetic-btn">
+            <span class="orig">MENU</span>
+            <span class="clone" aria-hidden="true">MENU</span>
+          </span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Fullscreen Minimal Overlay Menu -->
+  <div id="overlayMenu" role="dialog" aria-modal="true" aria-label="Site navigation" aria-hidden="true" inert class="morph-overlay fixed inset-0 z-50 flex bg-obsidian/94 text-zinc-100 flex-col justify-between gap-8 p-6 sm:p-12 overflow-y-auto">
+    <div class="max-w-6xl w-full mx-auto flex items-center justify-between shrink-0">
+      <span class="font-mono text-[11px] sm:text-xs uppercase tracking-widest text-zinc-500">weigodev</span>
+      <button id="menuCloseBtn" type="button" class="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white">
+        <span class="kinetic-btn">
+          <span class="orig">CLOSE</span>
+          <span class="clone" aria-hidden="true">CLOSE</span>
+        </span>
+      </button>
+    </div>
+
+    <nav aria-label="Primary" class="max-w-6xl w-full mx-auto grid grid-cols-1 md:grid-cols-12 gap-8 md:gap-12 items-end my-auto">
+      <div class="md:col-span-8 flex flex-col gap-2.5 sm:gap-3.5">
+        <span class="menu-mask"><a href="#about" class="overlay-link menu-mask-inner font-display text-2xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] hover:pl-4 transition-all" style="--d:60ms">About Me</a></span>
+        <span class="menu-mask"><a href="#work" class="overlay-link menu-mask-inner font-display text-2xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] hover:pl-4 transition-all" style="--d:105ms">Selected Work</a></span>
+        <span class="menu-mask"><a href="#credentials" class="overlay-link menu-mask-inner font-display text-2xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] hover:pl-4 transition-all" style="--d:150ms">Education &amp; Credentials</a></span>
+        <span class="menu-mask"><a href="#feedback" class="overlay-link menu-mask-inner font-display text-2xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] hover:pl-4 transition-all" style="--d:195ms">Feedback</a></span>
+        <span class="menu-mask"><a href="#contact" class="overlay-link menu-mask-inner font-display text-2xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] hover:pl-4 transition-all" style="--d:240ms">Contact</a></span>
+        <span class="menu-mask"><button type="button" id="openCvOverlay" class="menu-mask-inner text-left font-display text-2xl sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] text-zinc-400 hover:text-zinc-100 hover:pl-4 transition-all" style="--d:285ms">Resume / CV ↗</button></span>
+      </div>
+      <div class="md:col-span-4 space-y-3 sm:space-y-4 text-xs sm:text-sm text-zinc-400 pt-6 border-t border-zinc-800/60 md:border-t-0 md:pt-0 pb-2">
+        <p class="text-zinc-200">Andrei Gabriel M. Obligar</p>
+        <p>Philippines · Open for Commissions, Freelance &amp; Dev</p>
+        <div class="flex flex-col items-start gap-2 pt-1">
+          <button type="button" id="overlayCopyEmail" class="text-zinc-100 text-base underline underline-offset-4 hover:opacity-75">obligarandrei60@gmail.com</button>
+          <a href="https://github.com/andweigo" target="_blank" rel="noopener noreferrer" class="font-mono text-xs text-zinc-400 hover:text-zinc-100 transition-colors">github.com/andweigo ↗</a>
+        </div>
+        <p class="font-mono text-xs text-zinc-500">PHT <span id="overlayClock">--:--:--</span></p>
+      </div>
+    </nav>
+
+    <div class="max-w-6xl w-full mx-auto text-xs font-mono text-zinc-500 flex justify-between">
+      <span>APP · GAME · MOTION</span>
+      <span>© 2026</span>
+    </div>
+  </div>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10">
+
+    <!-- HERO: Ultra-Minimalist Typography + Interactive Dual-Core 3D Geodesic Anchor -->
+    <section class="min-h-0 lg:min-h-[84vh] max-w-6xl mx-auto px-6 sm:px-8 pt-24 sm:pt-32 pb-10 sm:pb-20 flex items-center">
+      <div class="w-full grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-6 items-center">
+        <div class="lg:col-span-7 xl:col-span-8 py-1 sm:py-4">
+          <div class="mb-4 sm:mb-7">
+            <p class="shiny-text font-mono text-[10px] sm:text-xs uppercase tracking-[0.22em]">
+              Andrei Obligar
+            </p>
+          </div>
+
+          <h1 class="font-display text-[2.05rem] sm:text-5xl md:text-6xl lg:text-[4.6rem] xl:text-[5.15rem] font-medium tracking-[-0.03em] sm:tracking-[-0.035em] leading-[1.08] sm:leading-[1.0] mb-5 sm:mb-7" id="heroHeadline">
+            <span class="blur-word" style="animation-delay:0.04s">Crafting</span>
+            <span class="blur-word" style="animation-delay:0.10s">interactive</span>
+            <span class="blur-word" style="animation-delay:0.16s">apps,</span>
+            <span class="blur-word" style="animation-delay:0.24s">games</span>
+            <span class="blur-word" style="animation-delay:0.30s">&amp;</span>
+            <span class="blur-word" style="animation-delay:0.36s">motion</span>
+            <span class="blur-word font-display font-medium italic text-zinc-400" style="animation-delay:0.44s">built</span>
+            <span class="blur-word font-display font-medium italic text-zinc-400" style="animation-delay:0.50s">to</span>
+            <span class="blur-word font-display font-medium italic text-zinc-400" style="animation-delay:0.56s">stand</span>
+            <span class="blur-word font-display font-medium italic text-zinc-400" style="animation-delay:0.62s">apart.</span>
+          </h1>
+
+          <p class="max-w-md sm:max-w-lg text-[14.5px] sm:text-lg text-zinc-400 font-light leading-relaxed mb-8 sm:mb-10">
+            Full-stack, mobile, and indie game developer based in the Philippines.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-x-5 gap-y-3.5 sm:gap-x-6">
+            <div class="flex items-center gap-2.5 sm:gap-3">
+              <button id="openBriefHero" type="button" class="magnet-btn specular-btn px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-sm sm:text-base font-medium tracking-tight">
+                Start a Project
+              </button>
+              <button id="openCvHero" type="button" class="hero-cv-btn inline-flex items-center gap-1.5 px-5 sm:px-6 py-3 sm:py-3.5 rounded-full text-sm sm:text-base font-medium tracking-tight border border-zinc-700/80 text-zinc-200 hover:border-zinc-400 hover:bg-zinc-900/50 transition-colors">
+                <span>Resume</span>
+                <!-- Lucide: arrow-up-right -->
+                <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 opacity-70">
+                  <path d="M7 7h10v10"/><path d="M7 17 17 7"/>
+                </svg>
+              </button>
+            </div>
+            <a href="#work" class="hidden sm:inline-flex text-sm sm:text-base text-zinc-400 hover:text-current transition-colors items-center gap-1.5 sm:gap-2 group">
+              <span class="decrypt-hover" data-text="Selected Work">Selected Work</span>
+              <!-- Lucide: arrow-down-right -->
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5">
+                <path d="m7 7 10 10"/><path d="M17 7v10H7"/>
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- Frameless Interactive 3D Geodesic Sculpture (drag-to-spin + cursor-reactive, responsive on all widths) -->
+        <div id="hero3dWrap" class="lg:col-span-5 xl:col-span-4 flex items-center justify-center relative pt-2 sm:pt-4 lg:pt-0 will-change-transform">
+          <canvas id="hero3dCanvas" role="img" aria-label="Interactive 3D torus-knot ribbon sculpture. Drag to rotate, click to morph." class="w-[190px] sm:w-[270px] lg:w-full lg:max-w-[390px] aspect-square block cursor-grab active:cursor-grabbing touch-none select-none"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 / ABOUT ME & CRAFT (Open editorial typography, zero boxes) -->
+    <section id="about" class="hairline-section max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28 lg:py-32">
+      <div id="craft" class="mb-16 sm:mb-24">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-8 lg:gap-x-12 lg:gap-y-6 items-center">
+          <!-- Heading -->
+          <div class="lg:col-span-7 lg:col-start-1 lg:row-start-1 lg:self-end text-left">
+            <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2.5 sm:mb-3">01 / About Me</p>
+            <h2 class="reveal-el font-display text-[1.9rem] sm:text-5xl lg:text-[3.25rem] font-medium tracking-[-0.03em] leading-[1.08] sm:leading-[1.04]">
+              Design and code in the same hands.
+            </h2>
+          </div>
+
+          <!-- Centered Portrait with Click-to-Color Toggle (Right below headline on mobile, right column on desktop) -->
+          <div class="lg:col-span-5 lg:col-start-8 lg:row-start-1 lg:row-span-2 lg:self-center flex justify-center py-1 lg:py-0">
+            <figure id="aboutPortrait" role="button" tabindex="0" aria-pressed="false" aria-label="Toggle portrait color" class="reveal-el portrait-reveal group w-[215px] sm:w-[255px] lg:w-[275px] cursor-pointer select-none">
+              <div class="portrait-stage aspect-[4/5] overflow-hidden bg-transparent">
+                <img width="520" height="650" loading="lazy" decoding="async" src="./images/portrait-mono.webp" alt="Andrei Gabriel M. Obligar" class="portrait-img w-full h-full object-contain object-bottom block" />
+                <img width="520" height="650" loading="lazy" decoding="async" src="./images/portrait-color.webp" alt="" aria-hidden="true" class="portrait-img-color w-full h-full object-contain object-bottom block" />
+              </div>
+              <div class="portrait-rule"></div>
+              <figcaption class="portrait-caption mt-2.5 text-center font-mono text-[10px] uppercase tracking-[0.18em] text-zinc-500">
+                Andrei Gabriel M. Obligar <span id="portraitColorHint" class="opacity-75">· Tap for color</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <!-- Left-aligned Editorial Bio & Meta -->
+          <div class="lg:col-span-7 lg:col-start-1 lg:row-start-2 lg:self-start text-left space-y-6 sm:space-y-7">
+            <p class="text-[14.5px] sm:text-lg text-zinc-400 font-light leading-relaxed max-w-2xl">
+              I am a full-stack and mobile developer specializing in production web platforms, cross-platform applications, AI-integrated systems, and interactive games. From backend architecture in Laravel to responsive interfaces and motion in React and React Native, I handle design, engineering, and cloud deployment as one cohesive craft.
+            </p>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-5 sm:gap-8 py-6 border-y border-zinc-800/60 text-xs sm:text-[13px] font-mono">
+              <div class="flex flex-col items-start gap-1.5">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Availability</span>
+                <span class="text-current">Commissions · Freelance · Dev</span>
+              </div>
+              <div class="flex flex-col items-start gap-1.5 sm:border-x sm:border-zinc-800/60 sm:px-6">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500">GitHub</span>
+                <a href="https://github.com/andweigo" target="_blank" rel="noopener noreferrer" class="text-current underline underline-offset-4 hover:opacity-75 transition-opacity">@andweigo ↗</a>
+              </div>
+              <div class="flex flex-col items-start gap-1.5">
+                <span class="text-[10px] uppercase tracking-[0.2em] text-zinc-500">Resume</span>
+                <button type="button" id="openCvAbout" class="text-current underline underline-offset-4 hover:opacity-75 transition-opacity">View / Save PDF ↗</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Candid Editorial Moments (Grayscale to Color on Hover) -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6 sm:gap-8 mt-14 sm:mt-20">
+          <figure class="reveal-el candid-card group cursor-pointer" style="--reveal-delay: 0ms;">
+            <div class="candid-frame aspect-[4/3] rounded-sm border border-zinc-800/60 bg-zinc-950">
+              <img width="720" height="540" loading="lazy" decoding="async" src="./images/candid-01.webp" alt="Andrei Obligar leading the ZORVEX Team Web Development category at HACK4GOV" class="candid-img w-full h-full object-cover block" />
+            </div>
+            <figcaption class="candid-meta mt-3 flex items-center justify-between font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-500">
+              <span>ZORVEX Team · Web Development Category Lead — HACK4GOV</span>
+              <span class="text-zinc-600">01</span>
+            </figcaption>
+          </figure>
+          <figure class="reveal-el candid-card group cursor-pointer" style="--reveal-delay: 90ms;">
+            <div class="candid-frame aspect-[4/3] rounded-sm border border-zinc-800/60 bg-zinc-950">
+              <img width="720" height="540" loading="lazy" decoding="async" src="./images/candid-02.webp" alt="ZORVEX Team — second photo from the HACK4GOV Web Development category" class="candid-img w-full h-full object-cover block" />
+            </div>
+            <figcaption class="candid-meta mt-3 flex items-center justify-end font-mono text-[10px] uppercase tracking-[0.16em] text-zinc-600">
+              <span>02</span>
+            </figcaption>
+          </figure>
+        </div>
+      </div>
+
+      <!-- Inspiring Personal Quote (Frameless editorial pull-quote) -->
+      <figure class="reveal-el py-10 sm:py-16 lg:py-20 my-10 sm:my-14 border-y border-zinc-800/60">
+        <blockquote id="personalQuote" class="font-display text-[1.2rem] sm:text-3xl lg:text-[2.75rem] font-medium tracking-[-0.02em] sm:tracking-[-0.025em] leading-[1.32] sm:leading-[1.16] max-w-4xl">
+          “Great software shouldn’t feel assembled from spare parts—every pixel, frame, and line of code should speak the same language.”
+        </blockquote>
+        <figcaption class="mt-5 sm:mt-6 font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.18em] text-zinc-500">
+          — Andrei Obligar
+        </figcaption>
+      </figure>
+
+      <!-- Stack & Capabilities (Frameless Editorial Hairline Index — zero dense paragraphs or badges) -->
+      <div class="pt-4 sm:pt-6">
+        <div class="flex items-center justify-between font-mono text-[10.5px] sm:text-xs uppercase tracking-[0.2em] text-zinc-500 mb-6 sm:mb-8">
+          <span>Stack &amp; Capabilities</span>
+          <span class="hidden sm:inline">End-to-End Delivery</span>
+        </div>
+
+        <div class="editorial-list divide-y divide-zinc-800/60 border-y border-zinc-800/60">
+
+          <div class="py-6 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3.5">
+              <span class="font-mono text-[11px] text-zinc-500 shrink-0">01</span>
+              <h3 class="font-display text-lg sm:text-2xl font-medium tracking-tight">Frontend &amp; Mobile</h3>
+            </div>
+            <div class="md:col-span-8 space-y-2.5 pl-7 md:pl-0">
+              <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                Cross-platform mobile apps, online full-stack web platforms, responsive architecture, and interactive Canvas/3D interfaces.
+              </p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11.5px] sm:text-xs text-zinc-500">
+                <span>TypeScript</span>
+                <span>JavaScript</span>
+                <span>React Native</span>
+                <span>React 19</span>
+                <span>Laravel 12/13</span>
+                <span>PHP 8.4</span>
+                <span>Tailwind CSS</span>
+                <span>Vite</span>
+                <span>Three.js</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-6 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3.5">
+              <span class="font-mono text-[11px] text-zinc-500 shrink-0">02</span>
+              <h3 class="font-display text-lg sm:text-2xl font-medium tracking-tight">Backend, Cloud &amp; AI</h3>
+            </div>
+            <div class="md:col-span-8 space-y-2.5 pl-7 md:pl-0">
+              <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                REST API design, role-based portals, prompt engineering &amp; structured multimodal LLM flows, on-device vision/QR pipelines, and cloud deployment.
+              </p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11.5px] sm:text-xs text-zinc-500">
+                <span>Node.js</span>
+                <span>Python</span>
+                <span>MySQL / PostgreSQL</span>
+                <span>SQLite</span>
+                <span>Firebase · WordPress Auth</span>
+                <span>Laravel Sanctum</span>
+                <span>Google Gemini API</span>
+                <span>OpenCV</span>
+                <span>Docker</span>
+                <span>Railway</span>
+                <span>Render</span>
+                <span>Aiven</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-6 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3.5">
+              <span class="font-mono text-[11px] text-zinc-500 shrink-0">03</span>
+              <h3 class="font-display text-lg sm:text-2xl font-medium tracking-tight">UI/UX, Game &amp; Motion</h3>
+            </div>
+            <div class="md:col-span-8 space-y-2.5 pl-7 md:pl-0">
+              <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                Minimalist design systems, interactive prototyping, 2D/3D game loops, custom mascot direction, and code-driven animation.
+              </p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11.5px] sm:text-xs text-zinc-500">
+                <span>Figma</span>
+                <span>Blender</span>
+                <span>HTML5 Canvas</span>
+                <span>Web Audio API</span>
+                <span>Reanimated</span>
+                <span>Lottie</span>
+                <span>2D Sprite Rigging</span>
+                <span>Pixel Art</span>
+                <span>SVG</span>
+                <span>Canva</span>
+                <span>CapCut</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="py-6 sm:py-8 grid grid-cols-1 md:grid-cols-12 gap-3 md:gap-8 items-baseline">
+            <div class="md:col-span-4 flex items-baseline gap-3.5">
+              <span class="font-mono text-[11px] text-zinc-500 shrink-0">04</span>
+              <h3 class="font-display text-lg sm:text-2xl font-medium tracking-tight">Workflow &amp; Delivery</h3>
+            </div>
+            <div class="md:col-span-8 space-y-2.5 pl-7 md:pl-0">
+              <p class="text-sm sm:text-[15px] text-zinc-300 font-light leading-relaxed">
+                End-to-end solo shipping, AI-assisted rapid prototyping, technical leadership on capstone &amp; hackathon builds, and real-device QA.
+              </p>
+              <div class="flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11.5px] sm:text-xs text-zinc-500">
+                <span>Prompt Engineering</span>
+                <span>AI-Assisted Workflows</span>
+                <span>VS Code</span>
+                <span>Git &amp; GitHub</span>
+                <span>Postman</span>
+                <span>Android SDK / Gradle</span>
+                <span>QR &amp; Vision Camera</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- 02 / SELECTED WORK: Open Hairline Flowing Menu (ZERO boxed card backgrounds) -->
+    <section id="work" class="hairline-section max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 sm:gap-8 mb-8 sm:mb-14">
+        <div>
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2.5 sm:mb-3">02 / Selected Work</p>
+          <h2 class="reveal-el font-display text-[1.75rem] sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] leading-[1.1] sm:leading-[1.04]">
+            Six builds, zero templates.
+          </h2>
+        </div>
+
+        <!-- Morphing Underline Filters -->
+        <div role="tablist" aria-label="Filter projects by category" class="relative flex items-center gap-5 sm:gap-6 text-xs sm:text-sm pb-1 overflow-x-auto max-w-full shrink-0" id="filterBar">
+          <button type="button" role="tab" aria-selected="true" data-filter="all" class="filter-tab whitespace-nowrap text-current font-medium pb-1.5">All</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="apps" class="filter-tab whitespace-nowrap text-zinc-500 hover:text-current pb-1.5">Apps &amp; UI</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="games" class="filter-tab whitespace-nowrap text-zinc-500 hover:text-current pb-1.5">Games</button>
+          <button type="button" role="tab" aria-selected="false" data-filter="motion" class="filter-tab whitespace-nowrap text-zinc-500 hover:text-current pb-1.5">Motion</button>
+          <span id="filterIndicator" class="morph-indicator" aria-hidden="true"></span>
+        </div>
+      </div>
+
+      <!-- Frameless Editorial Project List (React Bits Flowing Menu style) -->
+      <div id="projectList" class="editorial-list velocity-skew divide-y divide-zinc-800/60 border-y border-zinc-800/60"></div>
+    </section>
+
+    <!-- 03 / CERTIFICATES & SEMINARS (Frameless editorial index) -->
+    <section id="credentials" class="hairline-section max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-8 sm:mb-14">
+        <div>
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2.5 sm:mb-3">03 / Education &amp; Credentials</p>
+          <h2 class="reveal-el font-display text-[1.75rem] sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] leading-[1.1] sm:leading-[1.04]">
+            Background, honors &amp; training.
+          </h2>
+        </div>
+        <p class="text-[11px] sm:text-xs font-mono text-zinc-500">2021 — 2027</p>
+      </div>
+
+      <!-- Education -->
+      <div class="mb-10 sm:mb-14">
+        <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-4">Education</p>
+        <div class="editorial-list divide-y divide-zinc-800/60 border-y border-zinc-800/60">
+          <div class="py-4 sm:py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+            <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">Pinamalayan Maritime Foundation and Technological College Inc.</h3>
+            <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+              <span class="text-zinc-500">BS Information Technology</span>
+              <span class="text-zinc-400">2023 — 2027</span>
+            </div>
+          </div>
+          <div class="py-4 sm:py-6 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+            <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">Mina De Oro Catholic School</h3>
+            <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+              <span class="text-zinc-500">Senior High School</span>
+              <span class="text-zinc-400">2021 — 2023</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <p class="font-mono text-[10px] sm:text-[11px] uppercase tracking-[0.2em] text-zinc-500 mb-4">Honors, Competitions &amp; Seminars</p>
+      <div class="editorial-list divide-y divide-zinc-800/60 border-y border-zinc-800/60">
+        <div class="py-4 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+          <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">Exceptional Performance in Integrative Programming &amp; Technologies</h3>
+          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+            <span class="text-zinc-500">Academic Achievement</span>
+            <span class="text-zinc-400">2024 — 2025</span>
+          </div>
+        </div>
+
+        <div class="py-4 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+          <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">MIMAROPA HACKforGOV Competition</h3>
+          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+            <span class="text-zinc-500">Regional Competition</span>
+            <span class="text-zinc-400">2026</span>
+          </div>
+        </div>
+
+        <div class="py-4 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+          <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">SK Training in Bicol / Albay</h3>
+          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+            <span class="text-zinc-500">Municipal / Regional Activity</span>
+            <span class="text-zinc-400">2026</span>
+          </div>
+        </div>
+
+        <div class="py-4 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+          <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">SK Mandatory Training</h3>
+          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+            <span class="text-zinc-500">Municipal</span>
+            <span class="text-zinc-400">Oct 15, 2025</span>
+          </div>
+        </div>
+
+        <div class="py-4 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+          <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">Capstone Ready CyberSmart</h3>
+          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+            <span class="text-zinc-500">Seminar</span>
+            <span class="text-zinc-400">Sep 20, 2025</span>
+          </div>
+        </div>
+
+        <div class="py-4 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+          <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">IT Career Development and Cybersecurity Workshop</h3>
+          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+            <span class="text-zinc-500">Workshop</span>
+            <span class="text-zinc-400">Feb 13, 2025</span>
+          </div>
+        </div>
+
+        <div class="py-4 sm:py-7 flex flex-col sm:flex-row sm:items-baseline justify-between gap-1.5 sm:gap-4">
+          <h3 class="font-display text-base sm:text-2xl font-medium tracking-tight leading-snug">Cybersafety Seminar</h3>
+          <div class="flex items-center justify-between sm:justify-end gap-4 font-mono text-[11px] sm:text-xs shrink-0">
+            <span class="text-zinc-500">Seminar</span>
+            <span class="text-zinc-400">Feb 12, 2025</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / PEOPLE I'VE WORKED WITH (Frameless hairline feedback rows) -->
+    <section id="feedback" class="hairline-section max-w-6xl mx-auto px-6 sm:px-8 py-20 sm:py-28 lg:py-32">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-3 sm:gap-6 mb-8 sm:mb-14">
+        <div>
+          <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-500 mb-2.5 sm:mb-3">04 / Feedback</p>
+          <h2 class="reveal-el font-display text-[1.75rem] sm:text-5xl lg:text-6xl font-medium tracking-[-0.03em] leading-[1.1] sm:leading-[1.04]">
+            People I’ve worked with.
+          </h2>
+        </div>
+        <p class="text-[11px] sm:text-xs font-mono text-zinc-500">COLLABORATOR NOTES</p>
+      </div>
+
+      <div id="feedbackList" class="velocity-skew divide-y divide-zinc-800/60 border-y border-zinc-800/60">
+        <article class="py-7 sm:py-11 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <div class="md:col-span-4 space-y-0.5 sm:space-y-1">
+            <p class="font-display text-base sm:text-lg font-medium">Karl Michael G. Erosa</p>
+            <p class="font-mono text-[11px] sm:text-xs text-zinc-500">Instructor &amp; Mentor (PMFTCI) · DICT AI Challenge 2026</p>
+          </div>
+          <p class="md:col-span-8 text-[15px] sm:text-xl lg:text-2xl font-light text-zinc-300 leading-relaxed">
+            “Andrei consistently turns complex AI and mobile concepts into working, well-engineered prototypes under tight deadlines.”
+          </p>
+        </article>
+
+        <article class="py-7 sm:py-11 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <div class="md:col-span-4 space-y-0.5 sm:space-y-1">
+            <p class="font-display text-base sm:text-lg font-medium">Jaychelle C. Nantes</p>
+            <p class="font-mono text-[11px] sm:text-xs text-zinc-500">Capstone Co-Researcher (BSIT, PMFTCI) · VehiCare</p>
+          </div>
+          <p class="md:col-span-8 text-[15px] sm:text-xl lg:text-2xl font-light text-zinc-300 leading-relaxed">
+            “Andrei led the full-stack, mobile, and Gemini AI architecture for VehiCare and always made sure every detail worked smoothly on real devices.”
+          </p>
+        </article>
+
+        <article class="py-7 sm:py-11 grid grid-cols-1 md:grid-cols-12 gap-3 sm:gap-6 items-baseline">
+          <div class="md:col-span-4 space-y-0.5 sm:space-y-1">
+            <p class="font-display text-base sm:text-lg font-medium">Kent Sydrein D. Fabunan</p>
+            <p class="font-mono text-[11px] sm:text-xs text-zinc-500">Teammate, Team FIXONIX · DICT AI Challenge 2026</p>
+          </div>
+          <p class="md:col-span-8 text-[15px] sm:text-xl lg:text-2xl font-light text-zinc-300 leading-relaxed">
+            “Reliable builder who bridges backend logic, clean UI, and creative polish whenever the team needs a feature shipped fast.”
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 05 / MINIMALIST CONTACT & FOOTER -->
+    <footer id="contact" class="hairline-section max-w-6xl mx-auto px-6 sm:px-8 pt-20 sm:pt-24 pb-20 sm:pb-14">
+      <div class="pb-12 sm:pb-16 border-b border-zinc-800/60">
+        <p class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.2em] text-zinc-500 mb-3 sm:mb-4">05 / Contact</p>
+        <h2 class="reveal-el font-display text-[1.85rem] sm:text-5xl lg:text-7xl font-medium tracking-[-0.03em] leading-[1.08] sm:leading-[1.02] mb-8 sm:mb-10 max-w-3xl">
+          Got a project in mind? Let's build it.
+        </h2>
+        <div class="flex flex-col sm:flex-row sm:flex-wrap items-start sm:items-center gap-y-5 sm:gap-x-8 sm:gap-y-4">
+          <button id="openBriefFooter" type="button" class="magnet-btn specular-btn px-6 sm:px-8 py-3 sm:py-3.5 rounded-full text-sm sm:text-base font-medium">
+            Send a Brief
+          </button>
+          <button id="copyEmailBtn" type="button" aria-label="Copy email address obligarandrei60@gmail.com" class="text-sm sm:text-lg font-mono text-zinc-300 hover:text-current underline underline-offset-8 decoration-zinc-700 hover:decoration-current transition-colors break-all sm:break-normal text-left">
+            <span class="decrypt-hover" data-text="obligarandrei60@gmail.com">obligarandrei60@gmail.com</span>
+          </button>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-3 pt-1 sm:pt-0">
+            <a href="https://github.com/andweigo" target="_blank" rel="noopener noreferrer" class="text-xs sm:text-sm font-mono text-zinc-400 hover:text-current transition-colors">
+              GitHub ↗
+            </a>
+            <button id="copyPhoneBtn" type="button" aria-label="Copy phone number +63 9319 588 511" class="text-xs sm:text-sm font-mono text-zinc-400 hover:text-current transition-colors">
+              +63 9319 588 511
+            </button>
+            <button id="openCvFooter" type="button" class="text-xs sm:text-sm font-mono text-zinc-400 hover:text-current transition-colors">
+              Resume / CV ↗
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-7 sm:pt-8 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 sm:gap-4 text-[11px] sm:text-xs font-mono text-zinc-500">
+        <span>© 2026 WEIGODEV · PHILIPPINES · <span id="footerClock" class="text-zinc-300">--:--:--</span> PHT</span>
+        <a href="#top" class="hover:text-current transition-colors">BACK TO TOP ↑</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Quiet Floating Visual Controls Trigger -->
+  <button id="labToggleBtn" type="button" aria-label="Atmosphere visual controls" aria-expanded="false" aria-controls="labDrawer" title="Tune Atmosphere" class="fixed right-5 bottom-5 z-30 w-10 h-10 rounded-full bg-zinc-900/80 border border-zinc-800 text-zinc-400 hover:text-zinc-100 hover:border-zinc-500 backdrop-blur-md hidden sm:flex items-center justify-center transition-all">
+    <!-- Lucide: sliders-horizontal -->
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4">
+      <line x1="21" x2="14" y1="4" y2="4"/><line x1="10" x2="3" y1="4" y2="4"/><line x1="21" x2="12" y1="12" y2="12"/><line x1="8" x2="3" y1="12" y2="12"/><line x1="21" x2="16" y1="20" y2="20"/><line x1="12" x2="3" y1="20" y2="20"/><line x1="14" x2="14" y1="2" y2="6"/><line x1="8" x2="8" y1="10" y2="14"/><line x1="16" x2="16" y1="18" y2="22"/>
+    </svg>
+  </button>
+
+  <!-- Minimal Visual Controls Drawer -->
+  <aside id="labDrawer" aria-label="Atmosphere settings" class="fixed right-4 left-4 sm:left-auto sm:right-5 z-30 sm:w-64 rounded-xl bg-zinc-950/95 border border-zinc-800 text-zinc-200 p-4 shadow-2xl backdrop-blur-xl hidden" style="bottom: 4.5rem;">
+    <div class="flex items-center justify-between pb-3 mb-3 border-b border-zinc-800/80">
+      <span class="font-mono text-[11px] uppercase tracking-widest text-zinc-400">Atmosphere</span>
+      <button id="labCloseBtn" type="button" aria-label="Close atmosphere controls" class="text-zinc-500 hover:text-zinc-200">
+        <!-- Lucide: x -->
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-3.5 h-3.5">
+          <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+        </svg>
+      </button>
+    </div>
+    <div class="space-y-3.5 text-xs">
+      <div>
+        <div class="flex justify-between font-mono text-[11px] text-zinc-400 mb-1">
+          <label for="ctrlSpeed">Topography Flow</label>
+          <span id="valSpeed">1.0x</span>
+        </div>
+        <input id="ctrlSpeed" type="range" min="0" max="2.5" step="0.1" value="1" class="w-full lab-slider" />
+      </div>
+      <div>
+        <div class="flex justify-between font-mono text-[11px] text-zinc-400 mb-1">
+          <label for="ctrlParticles">Particles</label>
+          <span id="valParticles">24</span>
+        </div>
+        <input id="ctrlParticles" type="range" min="0" max="60" step="4" value="24" class="w-full lab-slider" />
+      </div>
+      <div>
+        <div class="flex justify-between font-mono text-[11px] text-zinc-400 mb-1">
+          <label for="ctrlGrain">Grain</label>
+          <span id="valGrain">3.5%</span>
+        </div>
+        <input id="ctrlGrain" type="range" min="0" max="10" step="0.5" value="3.5" class="w-full lab-slider" />
+      </div>
+    </div>
+  </aside>
+
+  <!-- Frameless Morphing Case Study Overlay (Spacious Split Layout on Desktop) -->
+  <div id="projectModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" aria-hidden="true" inert class="morph-overlay fixed inset-0 z-50 flex items-center justify-center p-5 sm:p-10 bg-obsidian/94 text-zinc-100">
+    <div class="morph-surface w-full max-w-4xl max-h-[88vh] flex flex-col">
+      <div class="pb-5 sm:pb-6 border-b border-zinc-800/70 flex items-start justify-between gap-6 shrink-0">
+        <div class="min-w-0">
+          <span id="modalIndex" class="font-mono text-[11px] sm:text-xs uppercase tracking-[0.18em] text-zinc-500 block mb-2 truncate">01</span>
+          <h3 id="modalTitle" class="font-display text-2xl sm:text-4xl lg:text-5xl font-medium tracking-[-0.03em] leading-[1.05]">Project Title</h3>
+        </div>
+        <button id="modalCloseBtn" type="button" aria-label="Close case study" class="inline-flex items-center justify-center w-9 h-9 -mt-1 -mr-1.5 rounded-full text-zinc-400 hover:text-white transition-colors shrink-0">
+          <!-- Lucide: x -->
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-5 h-5">
+            <path d="M18 6 6 18"/><path d="m6 6 12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div id="modalBody" class="modal-scroll pt-6 sm:pt-8 pb-6 pr-2 overflow-y-auto text-sm sm:text-base text-zinc-300"></div>
+    </div>
+  </div>
+
+  <!-- Frameless Morphing Project Brief Overlay with React Bits Glide Select Dropdown -->
+  <div id="briefModal" role="dialog" aria-modal="true" aria-labelledby="briefModalTitle" aria-hidden="true" inert class="morph-overlay fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-10 bg-obsidian/92 text-zinc-100 overflow-y-auto">
+    <div class="morph-surface w-full max-w-lg my-auto">
+      <div class="flex items-baseline justify-between pb-6 mb-8 border-b border-zinc-800/70">
+        <h3 id="briefModalTitle" class="font-display text-3xl sm:text-4xl font-medium tracking-[-0.03em]">Start a Project</h3>
+        <button id="briefCloseBtn" type="button" class="text-xs font-mono uppercase tracking-widest text-zinc-400 hover:text-white">
+          CLOSE
+        </button>
+      </div>
+      <form id="briefForm" class="space-y-6 text-sm">
+        <!-- Anti-spam honeypot field -->
+        <input type="text" id="briefBotcheck" name="_gotcha" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2" for="briefName">Name</label>
+            <input id="briefName" name="name" type="text" autocomplete="name" required placeholder="Your name" class="w-full py-2.5 bg-transparent border-b border-zinc-800 focus:border-zinc-300 outline-none text-base transition-colors" />
+          </div>
+          <div>
+            <label class="block text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2" for="briefEmail">Your Email</label>
+            <input id="briefEmail" name="email" type="email" autocomplete="email" required placeholder="you@company.com" class="w-full py-2.5 bg-transparent border-b border-zinc-800 focus:border-zinc-300 outline-none text-base transition-colors" />
+          </div>
+        </div>
+
+        <!-- React Bits-inspired Glide Select Morphing Dropdown -->
+        <div class="relative" id="glideSelectWrap">
+          <span id="glideLabel" class="block text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2">Focus</span>
+          <input type="hidden" id="briefType" name="focus" value="Mobile / Web App &amp; UI" />
+          <button id="glideTrigger" type="button" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="glideLabel glideValue" aria-controls="glideMenu" class="w-full py-2.5 bg-transparent border-b border-zinc-800 hover:border-zinc-500 flex items-center justify-between text-base text-left transition-colors">
+            <span id="glideValue">Mobile / Web App &amp; UI</span>
+            <!-- Lucide: chevron-down -->
+            <svg id="glideChevron" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" class="w-4 h-4 text-zinc-400 transition-transform duration-300">
+              <path d="m6 9 6 6 6-6"/>
+            </svg>
+          </button>
+          <div id="glideMenu" role="listbox" aria-labelledby="glideLabel" class="glide-menu absolute left-0 right-0 top-full mt-2 z-20 bg-obsidian/95 backdrop-blur-xl border-y border-zinc-800 divide-y divide-zinc-800/50">
+            <button type="button" role="option" aria-selected="true" data-option="Mobile / Web App &amp; UI" class="glide-opt w-full py-3 px-1 text-left text-sm text-zinc-200 hover:pl-3 transition-all">Mobile / Web App &amp; UI</button>
+            <button type="button" role="option" aria-selected="false" data-option="Full-Stack AI Platform" class="glide-opt w-full py-3 px-1 text-left text-sm text-zinc-400 hover:text-zinc-100 hover:pl-3 transition-all">Full-Stack AI Platform</button>
+            <button type="button" role="option" aria-selected="false" data-option="2D / 3D Game Prototype" class="glide-opt w-full py-3 px-1 text-left text-sm text-zinc-400 hover:text-zinc-100 hover:pl-3 transition-all">2D / 3D Game Prototype</button>
+            <button type="button" role="option" aria-selected="false" data-option="Code-Driven Motion / Reel" class="glide-opt w-full py-3 px-1 text-left text-sm text-zinc-400 hover:text-zinc-100 hover:pl-3 transition-all">Code-Driven Motion / Reel</button>
+          </div>
+        </div>
+
+        <div>
+          <label class="block text-xs font-mono uppercase tracking-widest text-zinc-500 mb-2" for="briefMsg">Notes</label>
+          <textarea id="briefMsg" name="notes" rows="3" required placeholder="What are you building?" class="w-full py-2.5 bg-transparent border-b border-zinc-800 focus:border-zinc-300 outline-none text-base resize-none transition-colors"></textarea>
+        </div>
+        <div class="pt-4">
+          <button id="briefSubmitBtn" type="submit" class="magnet-btn specular-btn px-8 py-3.5 rounded-full text-sm font-medium">
+            Send Brief
+          </button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Frameless Printable Resume / CV Overlay -->
+  <div id="cvModal" role="dialog" aria-modal="true" aria-labelledby="cvModalTitle" aria-hidden="true" inert class="morph-overlay fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 md:p-8 bg-obsidian/94 text-zinc-100 overflow-hidden">
+    <div class="morph-surface w-full max-w-[840px] max-h-[92vh] flex flex-col">
+      <div class="no-print pb-4 mb-4 border-b border-zinc-800/70 flex items-center justify-between gap-4 shrink-0">
+        <div class="flex items-baseline gap-3 min-w-0">
+          <span id="cvModalTitle" class="font-display text-lg sm:text-2xl font-medium tracking-[-0.025em] leading-none text-zinc-100">Curriculum Vitae</span>
+          <span class="font-mono text-[11px] uppercase tracking-[0.16em] text-zinc-500 hidden sm:inline">2026</span>
+        </div>
+        <div class="flex items-center gap-2 sm:gap-2.5 shrink-0">
+          <button id="cvPrintBtn" type="button" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-md bg-zinc-100 text-obsidian hover:bg-white text-[11px] sm:text-xs font-mono font-medium tracking-wide transition-colors">
+            <span>Save PDF</span>
+            <span aria-hidden="true">↗</span>
+          </button>
+          <button id="cvCloseBtn" type="button" class="inline-flex items-center px-3 py-1.5 rounded-md border border-zinc-800 text-[11px] sm:text-xs font-mono uppercase tracking-[0.14em] text-zinc-400 hover:text-zinc-100 hover:border-zinc-600 transition-colors">
+            Close
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-scroll flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1 sm:pr-2 pb-2">
+        <!-- Standard Single-Column ATS Resume Sheet -->
+        <article class="cv-sheet bg-white text-[#111111] rounded-sm p-5 sm:p-9 md:p-11 shadow-2xl border border-zinc-200/90">
+          <header class="text-center pb-4 mb-5 border-b-[1.5px] border-[#111111]">
+            <h3 class="font-display text-xl sm:text-[1.75rem] font-bold tracking-[-0.02em] leading-tight text-[#0A0A0A]">Andrei Gabriel M. Obligar</h3>
+            <p class="text-xs sm:text-[13.5px] font-medium text-[#404040] mt-1">BSIT Developer · Full-Stack, Mobile &amp; AI</p>
+            <p class="text-[11.5px] sm:text-[12.5px] text-[#262626] mt-1.5 leading-relaxed flex flex-wrap items-center justify-center gap-x-2 gap-y-0.5">
+              <span>Oriental Mindoro, Philippines</span>
+              <span class="text-[#8A8A8A]">|</span>
+              <span>+63 9319 588 511</span>
+              <span class="text-[#8A8A8A]">|</span>
+              <a href="mailto:obligarandrei60@gmail.com" class="text-[#111111] hover:underline">obligarandrei60@gmail.com</a>
+              <span class="text-[#8A8A8A]">|</span>
+              <a href="https://github.com/andweigo" target="_blank" rel="noopener noreferrer" class="text-[#111111] hover:underline">github.com/andweigo</a>
+            </p>
+          </header>
+
+          <div class="space-y-5">
+            <section>
+              <h4 class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-[#0A0A0A] pb-1 border-b border-[#262626] mb-2.5">Education</h4>
+              <div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2">
+                  <span class="text-[13px] sm:text-[13.5px] font-bold text-[#0A0A0A]">Pinamalayan Maritime Foundation and Technological College Inc.</span>
+                  <span class="text-xs text-[#404040] shrink-0">2023 – 2027</span>
+                </div>
+                <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#404040] mt-0.5 mb-1.5">
+                  <span>Bachelor of Science in Information Technology</span>
+                  <span>Oriental Mindoro, Philippines</span>
+                </div>
+                <ul class="list-disc pl-4 space-y-1 text-[12.5px] sm:text-[13px] leading-relaxed text-[#1F1F1F]">
+                  <li><strong class="font-semibold text-[#0A0A0A]">Academic Honor:</strong> Exceptional Performance in Integrative Programming &amp; Technologies (2024–2025).</li>
+                  <li><strong class="font-semibold text-[#0A0A0A]">Competition:</strong> Participant, MIMAROPA HACKforGOV Regional Competition (2026).</li>
+                </ul>
+              </div>
+            </section>
+
+            <section>
+              <h4 class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-[#0A0A0A] pb-1 border-b border-[#262626] mb-3">Projects</h4>
+              <div class="space-y-3.5">
+                <div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="text-[13px] sm:text-[13.5px] font-bold text-[#0A0A0A]">VehiCare <span class="font-normal italic text-[#404040]">| React Native, Laravel, MySQL, Firebase, Gemini AI</span></span>
+                    <span class="text-xs text-[#404040] shrink-0">2025 – 2026</span>
+                  </div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#404040] mt-0.5 mb-1.5">
+                    <span>Lead Full-Stack, Mobile &amp; AI Developer</span>
+                    <a href="https://vehicare-website.onrender.com/" target="_blank" rel="noopener noreferrer" class="text-[#262626] hover:underline">vehicare-website.onrender.com</a>
+                  </div>
+                  <ul class="list-disc pl-4 space-y-1 text-[12.5px] sm:text-[13px] leading-relaxed text-[#1F1F1F]">
+                    <li>Built a multi-vehicle diagnostics and maintenance platform pairing a React Native app with a Laravel REST API.</li>
+                    <li>Integrated Gemini AI for structured symptom triage and deployed the production backend on Render.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="text-[13px] sm:text-[13.5px] font-bold text-[#0A0A0A]">Tracely <span class="font-normal italic text-[#404040]">| Laravel 13, React 19, React Native, Railway</span></span>
+                    <span class="text-xs text-[#404040] shrink-0">2026</span>
+                  </div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#404040] mt-0.5 mb-1.5">
+                    <span>Lead Full-Stack &amp; Mobile Developer</span>
+                    <a href="https://tracely-site.up.railway.app/" target="_blank" rel="noopener noreferrer" class="text-[#262626] hover:underline">tracely-site.up.railway.app</a>
+                  </div>
+                  <ul class="list-disc pl-4 space-y-1 text-[12.5px] sm:text-[13px] leading-relaxed text-[#1F1F1F]">
+                    <li>Developed an organization-ready QR document tracking web portal, admin system, and mobile scanner for multi-department routing workflows.</li>
+                    <li>Implemented live routing status updates and deployed the full-stack application on Railway.</li>
+                  </ul>
+                </div>
+
+                <div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2">
+                    <span class="text-[13px] sm:text-[13.5px] font-bold text-[#0A0A0A]">ExamIQ <span class="font-normal italic text-[#404040]">| React Native, SQLite, OpenCV</span></span>
+                    <span class="text-xs text-[#404040] shrink-0">2026</span>
+                  </div>
+                  <div class="flex flex-wrap items-baseline justify-between gap-2 text-xs text-[#404040] mt-0.5 mb-1.5">
+                    <span>Solo Creator · Mobile &amp; UI/UX</span>
+                    <a href="https://github.com/andweigo/examiq" target="_blank" rel="noopener noreferrer" class="text-[#262626] hover:underline">github.com/andweigo/examiq</a>
+                  </div>
+                  <ul class="list-disc pl-4 space-y-1 text-[12.5px] sm:text-[13px] leading-relaxed text-[#1F1F1F]">
+                    <li>Built an offline-first exam builder and OpenCV optical mark recognition (OMR) bubble-sheet scanner for teachers.</li>
+                    <li>Engineered local SQLite storage and fast mobile grading workflows designed for low-connectivity classrooms.</li>
+                  </ul>
+                </div>
+              </div>
+            </section>
+
+            <section>
+              <h4 class="text-[11px] sm:text-xs font-bold uppercase tracking-[0.08em] text-[#0A0A0A] pb-1 border-b border-[#262626] mb-2.5">Technical Skills</h4>
+              <ul class="space-y-1.5 text-[12.5px] sm:text-[13px] leading-relaxed text-[#1F1F1F]">
+                <li><strong class="font-semibold text-[#0A0A0A]">Languages:</strong> TypeScript, JavaScript, PHP, Python, SQL, HTML/CSS</li>
+                <li><strong class="font-semibold text-[#0A0A0A]">Frameworks &amp; Libraries:</strong> Laravel, React, React Native, Node.js, Tailwind CSS, Three.js, OpenCV, WordPress</li>
+                <li><strong class="font-semibold text-[#0A0A0A]">Backend &amp; Tools:</strong> MySQL, PostgreSQL, SQLite, REST APIs, Firebase, Gemini AI, Docker, Git &amp; GitHub, Railway, Render</li>
+              </ul>
+            </section>
+          </div>
+        </article>
+      </div>
+    </div>
+  </div>
+
+  <!-- Minimal Toast -->
+  <div id="toast" role="status" aria-live="polite" aria-atomic="true" class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 px-4 py-2 rounded-full bg-zinc-900 border border-zinc-700 text-xs font-mono text-zinc-100 shadow-xl opacity-0 pointer-events-none transition-all duration-300 translate-y-2">
+    Copied
+  </div>
+
+</body>
+</html>
