@@ -41,7 +41,7 @@ const PROJECTS = [
     role: 'Lead Full-Stack & Mobile Developer',
     year: '2026',
     status: 'Live on Railway · Web, Admin & Android APK',
-    tagline: 'DepEd SDO QR document tracking platform across web, admin, and mobile.',
+    tagline: 'QR-powered document tracking and routing platform across web, admin, and mobile.',
     stack: 'Laravel 13 · React 19 · React Native · Blade · Railway · QR Vision',
     palette: ['#0F172A', '#38BDF8', '#10B981', '#F8FAFC'],
     mascot: 'Minimal QR Routing Telemetry System',
@@ -50,9 +50,9 @@ const PROJECTS = [
       { label: 'Live Site', url: 'https://tracely-site.up.railway.app/' },
       { label: 'GitHub', url: 'https://github.com/andweigo/tracely' }
     ],
-    problem: 'Manual paper routing slips across DepEd SDO offices made it hard to locate active documents and catch overdue SLAs.',
+    problem: 'Manual paper routing slips across multi-department organizations make it hard to locate active documents, verify handoffs, and catch overdue SLAs.',
     outcome: 'Deployed a unified Laravel 13, React 19, and Android QR scanning system on Railway with live routing history and SLA alerts.',
-    summary: 'End-to-end QR document tracking system built for DepEd SDO workflows. Connects a Laravel 13 API and Blade Admin Portal with a React 19 web client and React Native mobile scanner for real-time handoff logs.',
+    summary: 'Independent, organization-ready QR document tracking and routing platform. Connects a Laravel 13 API and Blade Admin Portal with a React 19 web client and React Native mobile scanner for real-time handoff logs and multi-office audit trails.',
     highlights: [
       'Unified Laravel 13 backend serving Blade admin, React 19 web app, and Android APK',
       'Instant QR code scan-to-route tracking with live status history',
